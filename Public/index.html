@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nava Disha | E-Paper Subscription</title>
+
+<style>:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #303568;
+  background: #e5f6fc;
+  --navy: #303568;
+  --orange: #e52e32;
+  --gold: #8ccfe8;
+  --sky: #e5f6fc;
+  --dark-text: #303568;
+  --border: #b8dce9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dff3fb 0%, #effaff 50%, #d9f0fa 100%);
+  color: var(--dark-text);
+  font-weight: 600;
+  position: relative;
+}
+
+body:before {
+  content: "NAVA DISHA";
+  position: fixed;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) rotate(-27deg);
+  font-size: clamp(54px, 13vw, 150px);
+  font-weight: 900;
+  letter-spacing: .12em;
+  white-space: nowrap;
+  color: #303568;
+  opacity: .045;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+   background: linear-gradient(120deg, #d8f1fb 0%, #e8f8fd 55%, #c9eaf7 100%);
+   color: var(--navy);
+   padding: 18px 18px 22px;
+   position: relative;
+   overflow: hidden;
+   border-bottom: 4px solid #d92c32;
+}
+
+.top:after {
+   content: "ND";
+   position: absolute;
+   right: max(18px, calc((100vw - 900px) / 2));
+   top: -32px;
+   font-size: 150px;
+   font-weight: 900;
+   color: #303568;
+   opacity: .035;
+   letter-spacing: -.12em;
+   pointer-events: none;
+}
+
+.wrap {
+   max-width: 900px;
+   margin: auto;
+   position: relative;
+   z-index: 1;
+}
+
+.brand {
+   font-size: 28px;
+   font-weight: 900;
+   letter-spacing: 2px;
+   display: flex;
+   align-items: center;
+   gap: 11px;
+   color: #303568;
+}
+
+
+
+.tag {
+   color: #303568;
+   margin-top: 8px;
+   font-size: 14px;
+   font-weight: 800;
+   letter-spacing: .3px;
+}
+
+.hero-note {
+   margin-top: 13px;
+   color: #303568;
+   padding: 8px 12px;
+   border: 1px solid #a9d8e9;
+   border-radius: 12px;
+   background: #ffffff80;
+   display: inline-block;
+   font-size: 11px;
+   font-weight: 800;
+   letter-spacing: .3px;
+}
+
+.header-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 50%;
+  align-items: center;
+  gap: 0;
+  min-height: 150px;
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: 145px;
+  max-height: none;
+  object-fit: fill;
+  object-position: center;
+  margin: 0;
+}
+
+.header-copy {
+   min-width: 0;
+   text-align: left;
+   padding: 4px 0;
+}
+
+.price {
+  background: linear-gradient(120deg, #ffffff 0%, #eaf8fd 100%);
+  border: 1px solid #b8dce9;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 12px 30px #30356812;
+}
+
+.price strong {
+  font-size: 30px;
+  color: #303568;
+  font-weight: 900;
+}
+
+.pill {
+  background: #ffe8e8;
+  color: #c5212b;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid #f3b9bb;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 18px 40px;
+}
+
+.panel {
+  background: #fafdff;
+  border: 1px solid #b8dce9;
+  border-radius: 18px;
+  padding: 24px;
+  margin: 18px 0;
+  box-shadow: 0 8px 26px #3035680c;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 20px;
+  color: #303568;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2:before {
+  content: "";
+  width: 5px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(#d92c32, #f06a6e);
+  display: inline-block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 900;
+  color: #303568;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #a9d3e2;
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  background: #ffffff;
+  color: #303568;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+input::placeholder {
+  color: #77859c;
+  font-weight: 500;
+}
+
+input:focus,
+select:focus {
+  outline: 0;
+  border-color: #303568;
+  box-shadow: 0 0 0 3px #3035681c;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 14px 0;
+  color: #303568;
+}
+
+.check input {
+  width: auto;
+  margin-top: 3px;
+  accent-color: #303568;
+}
+
+.btn {
+  background: linear-gradient(100deg, #303568, #414a88);
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 18px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffffff;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 8px 18px #30356830;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 22px #30356840;
+  background: linear-gradient(100deg, #262b59, #303568);
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.muted {
+  font-size: 12px;
+  font-weight: 600;
+  color: #596681;
+  line-height: 1.5;
+}
+
+.notice {
+  display: none;
+  padding: 13px;
+  border-radius: 10px;
+  margin: 14px 0;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.notice.ok {
+  display: block;
+  background: #e6f7ec;
+  color: #165b30;
+}
+
+.notice.err {
+  display: block;
+  background: #fff0f0;
+  color: #a11e28;
+}
+
+.footer {
+  text-align: center;
+  color: #303568;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 20px 10px;
+  border-top: 1px solid #b8dce9;
+  margin-top: 24px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.reporter-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: #596681;
+  margin-top: 2px;
+}
+
+@media (max-width: 650px) {
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  .panel { padding: 18px; }
+  .price strong { font-size: 25px; }
+  .top { padding: 14px 12px 18px; }
+  .header-banner {
+    grid-template-columns: minmax(0, 1fr) 50%);
+    gap: 0;
+    min-height: 100px;
+  }
+  .brand-logo {
+  width: 100%;
+  height: 95px;
+  object-fit: fill;
+  object-position: center;
+}
+  .header-copy { padding: 2px 0; }
+  .brand { font-size: clamp(17px, 4vw, 24px); letter-spacing: 1px; }
+  .tag { margin-top: 5px; font-size: 10px; line-height: 1.35; }
+  .hero-note { margin-top: 7px; padding: 5px 6px; font-size: 8px; letter-spacing: 0; }
+}
+</style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="header-banner">
+      <div class="header-copy">
+        <div class="brand">NAVA DISHA</div>
+        <div class="tag">Digital Newspaper · E-Paper Subscription</div>
+        <div class="hero-note">YOUR NEWS · YOUR COMMUNITY · EVERY DAY</div>
+      </div>
+      <img class="brand-logo" src="data:image/webp;base64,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"" alt="Nava Disha Telugu newspaper logo">
+    </div>
+  </div>
+</header>
+<main>
+<div class="price"><div><div style="font-weight:800">Whatsapp E-Paper Subscription</div><div class="muted">Annual. WhatsApp delivery</div></div><div style="text-align:right"><strong>₹100</strong><div class="pill"></div></div></div>
+<div id="notice" class="notice" role="status"></div>
+<form id="registrationForm">
+<section class="panel"><h2>1. Subscriber details</h2><div class="grid">
+<div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" maxlength="120" required></div>
+<div class="field"><label for="phone">WhatsApp mobile number *</label><input id="phone" name="phone" placeholder="+91 9XXXXXXXXX" inputmode="tel" maxlength="30" required></div>
+<div class="field"><label for="alternatePhone">Alternate mobile number</label><input id="alternatePhone" name="alternatePhone" inputmode="tel" maxlength="30"></div>
+<div class="field"><label for="houseNumber">House / flat number</label><input id="houseNumber" name="houseNumber" maxlength="100"></div>
+<div class="field"><label for="street">Street / road name *</label><input id="street" name="street" maxlength="160" required></div>
+<div class="field"><label for="area">Area / locality / village *</label><input id="area" name="area" maxlength="160" required></div>
+<div class="field"><label for="mandal">Mandal / municipality</label><input id="mandal" name="mandal" maxlength="120"></div>
+<div class="field"><label for="district">District *</label><select id="district" name="district" required><option value="">Select district</option><option>Hyderabad</option><option>Rangareddy</option><option>Medchal–Malkajgiri</option><option>Yadadri Bhuvanagiri</option><option>Nalgonda</option><option>Warangal</option><option>Other</option></select></div>
+<div class="field"><label for="state">State *</label><select id="state" name="state" required><option value="">Select state</option><option>Telangana</option><option>Andhra Pradesh</option><option>Other</option></select></div>
+<div class="field"><label for="pinCode">PIN code *</label><input id="pinCode" name="pinCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 digits" required></div>
+<div class="field"><label for="language">Preferred language *</label><select id="language" name="language" required><option value="">Select language</option><option>Telugu</option><option>English</option></select></div>
+<div class="field"><label for="deliveryTime">Preferred delivery time *</label><select id="deliveryTime" name="deliveryTime" required><option value="">Select time</option><option value="05:00">5:00 AM IST</option><option value="06:00">6:00 AM IST</option></select></div>
+</div></section>
+<section class="panel"><h2>2. Referral and reporter details</h2><div class="grid">
+<div class="field"><label for="referralSource">How did you hear about Nava Disha? *</label><select id="referralSource" name="referralSource" required><option value="">Select source</option><option>Reporter / Field Agent</option><option>Friend / Family</option><option>WhatsApp</option><option>Social Media</option><option>Newspaper Advertisement</option><option>Other</option></select></div>
+<div class="field"><label for="referredBy">Referred by — person's name</label><input id="referredBy" name="referredBy" maxlength="120"></div>
+<div class="field"><label for="reporterRegion">Reporter region / district</label><select id="reporterRegion" name="reporterRegion"><option value="">Select region / district</option></select><div class="reporter-note">Choose a region to show its listed reporters.</div></div>
+<div class="field"><label for="reporterMandal">Mandal / municipality</label><select id="reporterMandal" name="reporterMandal" disabled><option value="">Select region / district first</option></select><div class="reporter-note">Mandals are filtered by the selected reporter region / district.</div></div>
+<div class="field"><label for="reporterName">Reporter / agent name</label><select id="reporterName" name="reporterName"><option value="">Select region first</option><option value="__not_applicable__">Not applicable</option><option value="__other__">Other / not listed</option></select><div class="reporter-note" id="reporterListNote">Names are filtered by the selected region. You can change the reporter before submitting.</div></div>
+<div class="field hidden" id="reporterOtherWrap"><label for="reporterOther">Enter reporter / agent name</label><input id="reporterOther" name="reporterOther" maxlength="120" autocomplete="off"></div>
+<div class="field"><label for="reporterId">Reporter / agent ID</label><input id="reporterId" name="reporterId" maxlength="80" placeholder="Enter if you have a separate reporter ID"></div>
+<div class="field wide"><label for="referralPhone">Referral contact number</label><input id="referralPhone" name="referralPhone" inputmode="tel" maxlength="30"></div>
+</div></section>
+<section class="panel"><h2>3. Plan and consent</h2><div class="price" style="margin:0 0 16px"><div><b>Annual Subscription</b><div class="muted">Valid for 12 months after activation</div></div><strong>₹100</strong></div>
+<label class="check"><input id="consent" type="checkbox" required><span>I agree to receive the Nava Disha e-paper and subscription-related messages through WhatsApp at the number provided. *</span></label>
+<label class="check"><input id="confirmation" type="checkbox" required><span>I confirm that my information is accurate and understand that subscription activation requires payment verification and administrator approval. *</span></label>
+<div class="muted">Your registration is not proof of payment. We will show payment confirmation only after the payment is verified by the server.</div>
+</section>
+<button id="submitBtn" class="btn" type="submit">Register and continue to payment · ₹100</button>
+</form>
+<div class="footer">Nava Disha · Your subscription activates after verified payment and administrator approval.</div>
+</main>
+<script>
+const form = document.getElementById("registrationForm");
+const btn = document.getElementById("submitBtn");
+const notice = document.getElementById("notice");
+function show(message, type="ok"){notice.textContent=message;notice.className="notice "+type;notice.scrollIntoView({behavior:"smooth",block:"center"});}
+// Reporter directory transcribed from the supplied Nava Disha contact PDF.
+ // Rows marked crossed-out, unclear, overwritten, or with uncertain names/numbers were excluded.
+const APPROVED_REPORTERS = [{"region":"Adilabad District","name":"Jurru Nagesh","location":"Adilabad","role":"District staff reporter (Bureau)","phone":"8074103803"},{"region":"Adilabad District","name":"B. Sandeep","location":"Luxettipet","role":"Luxettipet Constituency","phone":"9346394413"},{"region":"Adilabad District","name":"Rajender","location":"Hajipur","role":"Mancherial Constituency","phone":"9866170137"},{"region":"Adilabad District","name":"Rajeshwar Rao","location":"Nirmal","role":"Nirmal Constituency","phone":"9000002112"},{"region":"Nizamabad District","name":"ASHAIAH","location":"Kamareddy","role":"Kamareddy","phone":"8985316768"},{"region":"Karimnagar District","name":"Ram Gopal","location":"Karimnagar","role":"District staff reporter (Bureau)","phone":"9440021205"},{"region":"Karimnagar District","name":"Thallapalli Srinivas","location":"Adarsh Nagar (Korutla mandal)","role":"Korutla Constituency","phone":"9490093799"},{"region":"Karimnagar District","name":"Zilla Srinivas","location":"Korutla","role":"Korutla Constituency","phone":"9866030586"},{"region":"Karimnagar District","name":"Bale Muralidhar","location":"Jagityal","role":"Jagityal Constituency","phone":"9441850382"},{"region":"Karimnagar District","name":"Nampally Srinivas","location":"Manthani","role":"Peddapalli Constituency","phone":"9441448481"},{"region":"Karimnagar District","name":"Karengula Suresh","location":"Godavari Khani","role":"Ramagundam Constituency","phone":"9959653637"},{"region":"Karimnagar District","name":"Avunoori Karthik","location":"Rajanna Sircilla","role":"District staff reporter","phone":"9177580435"},{"region":"Medak District","name":"Pabbathi Surender Reddy","location":"Medak","role":"District staff reporter","phone":"9573585553"},{"region":"Medak District","name":"A. Yadagiri","location":"Kulcharam mandal","role":"Narsapur Constituency","phone":"9542030360"},{"region":"Medak District","name":"Kummari Veranna","location":"Sangareddy","role":"Sangareddy Constituency","phone":"9010251151"},{"region":"Medak District","name":"Ajaykrishna Racharla","location":"Patancheru","role":"Patancheru Constituency","phone":"9848756739"},{"region":"Medak District","name":"Chilumula Venkatesham","location":"Medak","role":"District staff reporter (Bureau)","phone":"9396955855"},{"region":"Medak District","name":"Ramesh","location":"Bejjanki","role":"Siddipet Constituency","phone":"9618940562"},{"region":"Medak District","name":"L. Naresh Babu","location":"Komuravelli","role":"Siddipet Constituency","phone":"9963530856"},{"region":"Medak District","name":"Vishnu","location":"Thup ran","role":"Gajwel Constituency","phone":"9640001314"},{"region":"Mahabubabad District","name":"Vijay Kumar","location":"Mahabubabad","role":"Mahabubabad Constituency","phone":"9010776290"},{"region":"Mahabubabad District","name":"Somarapu Sriramulu","location":"Kesamudram","role":"Mahabubabad Constituency","phone":"9849283891"},{"region":"Khammam District","name":"Wahab","location":"Kothagudem district","role":"Staff reporter (Khammam)","phone":"7981596951 / 9491403100"},{"region":"Khammam District","name":"M. Prabhakar","location":"Wyra","role":"Wyra Constituency","phone":"9705362253"},{"region":"Khammam District","name":"Naveen","location":"Badrachalam","role":"Badrachalam Constituency","phone":"7989694145"},{"region":"Khammam District","name":"Shaik Shreef","location":"Ashwaraopeta","role":"Ashwaraopeta","phone":"9676081119"},{"region":"Khammam District","name":"Kadari Venkatesh Rao","location":"Ashwaraopuram","role":"Pinapaka Constituency","phone":"9491892778"},{"region":"Nalgonda District","name":"Chiliveru Sanjeeva","location":"Nalgonda","role":"District staff reporter (Bureau)","phone":"9912351593"},{"region":"Nalgonda District","name":"Sagar Goud","location":"Chandur","role":"Munugode Constituency","phone":"7661061189"},{"region":"Nalgonda District","name":"Balaraju","location":"Nalgonda","role":"Nalgonda Constituency","phone":"9133131377"},{"region":"Nalgonda District","name":"Nagesh","location":"Halia (Anumula Mandal)","role":"Nagarjuna Sagar","phone":"6301364708"},{"region":"Suryapet","name":"V. Sanjeeva Reddy","location":"Huzurnagar","role":"Huzurnagar Constituency","phone":"9010027727"},{"region":"Suryapet","name":"Ramakrishna","location":"Nereducherla","role":"Huzurnagar Constituency","phone":"8247479011"},{"region":"Suryapet","name":"Saidulu","location":"Nadigudem","role":"Kodad Constituency","phone":"9391588358"},{"region":"Suryapet","name":"Gopi","location":"Mallacheruvu","role":"Huzurnagar Constituency","phone":"9010057727"},{"region":"Suryapet","name":"Naveen","location":"Ananthagiri","role":"Huzurnagar Constituency","phone":"9505965934"},{"region":"Suryapet","name":"Venkateshwarulu","location":"Garidepally","role":"Huzurnagar Constituency","phone":"8179871280"},{"region":"Suryapet","name":"Sandeep","location":"Palakid(u)","role":"Huzurnagar Constituency","phone":"6303475862"},{"region":"Yadadri Bhuvanagiri","name":"Dileep Kumar","location":"Yadadri Bhuvanagiri","role":"District staff reporter","phone":"8121840340"},{"region":"Yadadri Bhuvanagiri","name":"Madhusudhan Reddy","location":"Bhuvanagiri","role":"Yadadri Bhuvanagiri Constituency","phone":"9247463110"},{"region":"Yadadri Bhuvanagiri","name":"Linga Nayak","location":"Bomalaramaram","role":"Alair Constituency","phone":"9948976758"},{"region":"Yadadri Bhuvanagiri","name":"P. Krishna","location":"Alair","role":"Alair Constituency","phone":"9885078145"},{"region":"Mahabubnagar District","name":"Ravindhar","location":"Mahabubnagar","role":"District staff reporter","phone":"8885800253"},{"region":"Mahabubnagar District","name":"Pratap","location":"Midjil","role":"Jadcharla Constituency","phone":"9848707062"},{"region":"Mahabubnagar District","name":"Anil Kumar","location":"Mahabubnagar rural","role":"Mahabubnagar Constituency","phone":"9703086592"},{"region":"Wanaparthy","name":"Krishna Yadav","location":"Wanaparthy","role":"District staff reporter","phone":"9666444802"},{"region":"Wanaparthy","name":"Hussain","location":"Pabbair","role":"Wanaparthy Constituency","phone":"9441022356"},{"region":"Wanaparthy","name":"Raghu","location":"Srirangapuram","role":"Wanaparthy Constituency","phone":"9390226728"},{"region":"Wanaparthy","name":"Hari Kumar","location":"Gopalpet","role":"Wanaparthy Constituency","phone":"9966886344"},{"region":"Wanaparthy","name":"Ramullu Yadav","location":"Kothakota","role":"Wanaparthy Constituency","phone":"9000073016"},{"region":"Wanaparthy","name":"Sai Kumar","location":"Revalli","role":"Wanaparthy Constituency","phone":"8801087606"},{"region":"Jogulamba Gadwal","name":"Nagaraju","location":"Gadwal","role":"Gadwal Constituency","phone":"9440547008"},{"region":"Narayanpet","name":"Vikram","location":"Narayanpet","role":"District staff reporter (Bureau)","phone":"9985902689"},{"region":"Narayanpet","name":"Srinivas","location":"Makthal","role":"Makthal Constituency","phone":"9441983627"},{"region":"Rangareddy District","name":"Pagilla Ashok Chillapur","location":"Rangareddy","role":"District staff reporter (Bureau)","phone":"8686689555"},{"region":"Rangareddy District","name":"C. Ramesh","location":"Shadnagar","role":"Shadnagar Constituency","phone":"9885093396"},{"region":"Rangareddy District","name":"P. Vamshi Krishna","location":"Kothur","role":"Shadnagar Constituency","phone":"9700204991"},{"region":"Rangareddy District","name":"C. Srisailam","location":"Nandigama","role":"Shadnagar Constituency","phone":"9010129340"},{"region":"Rangareddy District","name":"V. Bhanu Teja","location":"Jilled Chowdergudem","role":"Shadnagar Constituency","phone":"9010032434"},{"region":"Rangareddy District","name":"P. Chandrashekar","location":"Kondurg","role":"Shadnagar Constituency","phone":"9848804482"},{"region":"Rangareddy District","name":"Boda Naresh","location":"Amangal","role":"Kalwakurthy Constituency","phone":"9951023355"},{"region":"Rangareddy District","name":"A. Anand","location":"Chevella","role":"Chevella Constituency","phone":"9959322454"},{"region":"Rangareddy District","name":"Srinivas","location":"Shabad","role":"Chevella Constituency","phone":"6303992057"},{"region":"Rangareddy District","name":"Mahender","location":"Ibrahimpatnam","role":"Ibrahimpatnam Constituency","phone":"9963642474"},{"region":"Rangareddy District","name":"Gyara Krishna Swamy","location":"Abdullapurmet","role":"Ibrahimpatnam Constituency","phone":"9581122747"},{"region":"Rangareddy District","name":"Raj Kumar","location":"Turkayamjal","role":"Ibrahimpatnam Constituency","phone":"8008347060"},{"region":"Rangareddy District","name":"Narsing","location":"Shamshabad","role":"Rajendra Nagar Constituency","phone":"9866017408"},{"region":"Rangareddy District","name":"B. Bharath","location":"L.B. Nagar","role":"L.B. Nagar Constituency","phone":"9666638555"},{"region":"Rangareddy District","name":"Umakanth","location":"Hayath Nagar","role":"L.B. Nagar Constituency","phone":"9502901803"},{"region":"Rangareddy District","name":"Mahender Reddy","location":"Rajendranagar","role":"Rajendra Nagar Constituency","phone":"9030558899"},{"region":"Rangareddy District","name":"Suresh","location":"Moinabad","role":"Moinabad","phone":"7799826270"},{"region":"Medchal–Malkajgiri","name":"Sharath","location":"Medchal","role":"District staff reporter (Bureau)","phone":"7893213132"},{"region":"Medchal–Malkajgiri","name":"Busa Raju","location":"Quthbullapur","role":"Quthbullapur Constituency","phone":"8985773435"},{"region":"Medchal–Malkajgiri","name":"Karnakar","location":"Ghatkesar","role":"Medchal Constituency","phone":"9700822822"},{"region":"Vikarabad","name":"N. Pramod Kumar","location":"Vikarabad","role":"District staff reporter (Bureau)","phone":"9959111012"},{"region":"Vikarabad","name":"Chary","location":"Mominpet","role":"Vikarabad Constituency","phone":"9989717951"},{"region":"Vikarabad","name":"Siddharth","location":"Bantwaram","role":"Vikarabad Constituency","phone":"9550364834"},{"region":"Vikarabad","name":"Inayat Ali","location":"Vikarabad","role":"Vikarabad Constituency","phone":"9949721326"},{"region":"Vikarabad","name":"Mohan","location":"Tandur","role":"Tandur Constituency","phone":"9052711868"},{"region":"Vikarabad","name":"Raghavendra Reddy","location":"Yalal","role":"Tandur Constituency","phone":"6305163173"},{"region":"Vikarabad","name":"Ramu","location":"Doma","role":"Parigi Constituency","phone":"9912388327"},{"region":"Vikarabad","name":"Veeru","location":"Daulatabad","role":"Kodangal Constituency","phone":"9848337732"},{"region":"Vikarabad","name":"Ravindhar","location":"Peddemul","role":"Tandur Constituency","phone":"8106504530"},{"region":"Vikarabad","name":"K. Srinivas","location":"Parigi","role":"Parigi Constituency","phone":"7036100236"},{"region":"Hyderabad District","name":"Srinivas","location":"Abids","role":"Nampally Constituency","phone":"9052260433"},{"region":"Other / Unassigned","name":"Venkateswara Rao","location":"Not specified","role":"Role not specified","phone":"7569060932"}];
+const regionSelect = document.getElementById("reporterRegion");
+const reporterSelect = document.getElementById("reporterName");
+const reporterMandalSelect = document.getElementById("reporterMandal");
+const reporterIdInput = document.getElementById("reporterId");
+const reporterOtherWrap = document.getElementById("reporterOtherWrap");
+const reporterOtherInput = document.getElementById("reporterOther");
+const referralPhoneInput = document.getElementById("referralPhone");
+const regions = [...new Set(APPROVED_REPORTERS.map(r => r.region))].sort((a,b)=>a.localeCompare(b));
+for (const region of regions) {
+ const option = document.createElement("option"); option.value = region; option.textContent = region; regionSelect.appendChild(option);
+}
+// Mandal options are keyed to the same region values used by the reporter directory.
+// This list is editable as the directory expands; it does not change reporter filtering.
+const MANDALS_BY_REGION = {
+ "Adilabad District": ["Adilabad Rural", "Adilabad Urban", "Bela", "Bheempur", "Boath", "Gudihathnoor", "Ichoda", "Indervelly", "Jainad", "Mavala", "Narnoor", "Neradigonda", "Sirikonda", "Talamadugu", "Tamsi", "Utnoor"],
+ "Nizamabad District": ["Armoor", "Balkonda", "Bheemgal", "Dharpally", "Dichpally", "Indalwai", "Jakranpally", "Kotagiri", "Makloor", "Mendora", "Mortad", "Mugpal", "Nandipet", "Navipet", "Nizamabad North", "Nizamabad Rural", "Nizamabad South", "Rudrur", "Varni", "Yedapally"],
+ "Karimnagar District": ["Choppadandi", "Gangadhara", "Ganneruvaram", "Karimnagar Rural", "Karimnagar Urban", "Manakondur", "Ramadugu", "Thimmapur"],
+ "Medak District": ["Alladurg", "Haveli Ghanpur", "Kulcharam", "Medak", "Narsapur", "Papannapet", "Ramayampet", "Regode", "Shankarampet-A", "Shankarampet-R", "Tekmal", "Toopran", "Yeldurthy"],
+ "Mahabubabad District": ["Bayyaram", "Dornakal", "Gangaram", "Garla", "Gudur", "Kesamudram", "Kothaguda", "Kuravi", "Mahabubabad", "Maripeda", "Narsimhulapet", "Nellikudur", "Peddavangara", "Thorrur"],
+ "Khammam District": ["Bonakal", "Chinthakani", "Enkoor", "Kallur", "Kamepalli", "Khammam Rural", "Khammam Urban", "Konijerla", "Kusumanchi", "Madhira", "Mudigonda", "Nelakondapalli", "Penuballi", "Raghunadhapalem", "Sathupalli", "Singareni", "Thallada", "Vemsoor", "Wyra", "Yerrupalem"],
+ "Nalgonda District": ["Chandur", "Chandampet", "Chityal", "Devarakonda", "Gundlapally", "Kangal", "Kanagal", "Kattangur", "Kethepally", "Madugulapally", "Miryalaguda", "Munugode", "Nakrekal", "Nalgonda", "Nampally", "Narketpally", "Nidamanur", "P.A. Pally", "Pedda Adiserla Pally", "Shaligouraram", "Thipparthy", "Tripuraram", "Vemulapally"],
+ "Suryapet": ["Ananthagiri", "Atmakur (S)", "Chilkur", "Chinthalapalem", "Chivvemla", "Garidepally", "Huzurnagar", "Jajireddigudem", "Kodad", "Maddirala", "Mattampally", "Mellachervu", "Mothey", "Munagala", "Nadigudem", "Nagaram", "Neredcherla", "Nuthankal", "Palakeedu", "Penpahad", "Thirumalagiri", "Thungathurthy"],
+ "Yadadri Bhuvanagiri": ["Addaguduru", "Alair", "Atmakur (M)", "Bhongir", "Bibinagar", "Bommalaramaram", "Choutuppal", "Gundala", "Motakondur", "Mothkur", "Rajapet", "Turkapally", "Valigonda", "Yadagirigutta"],
+ "Mahabubnagar District": ["Addakal", "Balanagar", "Bhoothpur", "Chinna Chintakunta", "Devarkadra", "Hanwada", "Jadcherla", "Koilkonda", "Mahabubnagar Rural", "Mahabubnagar Urban", "Midjil", "Moosapet", "Nawabpet"],
+ "Wanaparthy": ["Amarchintha", "Atmakur", "Ghanpur", "Gopalpeta", "Kothakota", "Madanapur", "Pangal", "Pebbair", "Peddamandadi", "Revally", "Srirangapur", "Wanaparthy"],
+ "Jogulamba Gadwal": ["Alampur", "Dharur", "Gadwal", "Ghattu", "Ieeja", "Itikyal", "Kaloor Thimmandoddi", "Maldakal", "Manopad", "Rajoli", "Undavelli", "Waddepally"],
+ "Narayanpet": ["Damaragidda", "Dhanwada", "Kosgi", "Krishna", "Maddur", "Maganoor", "Makthal", "Marikal", "Narayanpet", "Narva", "Utkoor"],
+ "Rangareddy District": ["Abdullapurmet", "Amangal", "Balapur", "Chevella", "Farooqnagar", "Gandipet", "Hayathnagar", "Ibrahimpatnam", "Kandukur", "Keshampet", "Kondurg", "Kothur", "Madgul", "Maheshwaram", "Manchal", "Moinabad", "Nandigama", "Rajendranagar", "Saroornagar", "Shabad", "Shamshabad", "Shankarpally", "Talakondapally", "Yacharam"],
+ "Medchal–Malkajgiri": ["Alwal", "Bachupally", "Balanagar", "Dundigal-Gandimaisamma", "Ghatkesar", "Kapra", "Keesara", "Kukatpally", "Medchal", "Medipally", "Malkajgiri", "Quthbullapur", "Shamirpet", "Uppal"],
+ "Vikarabad": ["Bantwaram", "Basheerabad", "Bomraspet", "Dharur", "Doma", "Doulthabad", "Kodangal", "Kotepally", "Marpalle", "Mominpet", "Nawabpet", "Pargi", "Peddemul", "Pudur", "Tandur", "Vikarabad", "Yalal"],
+ "Hyderabad District": ["Ameerpet", "Asifnagar", "Bahadurpura", "Bandlaguda", "Charminar", "Golconda", "Himayatnagar", "Khairatabad", "Marredpally", "Musheerabad", "Nampally", "Saidabad", "Secunderabad", "Shaikpet", "Tirumalagiri"],
+ "Other / Unassigned": ["Other / not listed"]
+};
+function fillReporterMandalOptions() {
+ const selectedRegion = regionSelect.value;
+ const previous = reporterMandalSelect.value;
+ reporterMandalSelect.innerHTML = "";
+ const placeholder = document.createElement("option");
+ placeholder.value = "";
+ placeholder.textContent = selectedRegion ? "Select mandal / municipality" : "Select region / district first";
+ reporterMandalSelect.appendChild(placeholder);
+ const options = MANDALS_BY_REGION[selectedRegion] || [];
+ for (const mandal of options) {
+  const option = document.createElement("option");
+  option.value = mandal; option.textContent = mandal; reporterMandalSelect.appendChild(option);
+ }
+ const other = document.createElement("option"); other.value = "__other__"; other.textContent = "Other / not listed"; reporterMandalSelect.appendChild(other);
+ reporterMandalSelect.disabled = !selectedRegion;
+ if (previous && [...reporterMandalSelect.options].some(o => o.value === previous)) reporterMandalSelect.value = previous;
+}
+function normalizePlace(value) {
+ return String(value || "")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/\b(mandal|municipality|district|constituency)\b/g, "")
+  .replace(/[^a-z0-9]/g, "").trim();
+}
+function autoAssignReporterForMandal() {
+ const region = regionSelect.value;
+ const selectedMandal = reporterMandalSelect.value;
+ if (!region || !selectedMandal || selectedMandal === "__other__") return false;
+ const target = normalizePlace(selectedMandal);
+ const candidates = APPROVED_REPORTERS.filter(r => r.region === region);
+ // Prefer an exact reporter-location match; use the reporter's role/constituency only
+ // when its wording clearly contains the selected mandal name.
+ const exact = candidates.filter(r => normalizePlace(r.location) === target);
+ let matches = exact;
+ if (!matches.length) {
+  matches = candidates.filter(r => {
+   const location = normalizePlace(r.location);
+   const role = normalizePlace(r.role);
+   return (location && (location.includes(target) || target.includes(location))) ||
+          (role && role.includes(target));
+  });
+ }
+ if (!matches.length) {
+  document.getElementById("reporterListNote").textContent =
+   "No reporter is mapped to this mandal in the current directory. Please select a reporter manually.";
+  return false;
+ }
+ // If more than one contact covers the same location, prefer the bureau/district
+ // staff reporter; otherwise choose the first exact directory match.
+ matches.sort((a,b) => {
+  const aBureau = /district staff reporter|bureau/i.test(a.role) ? 1 : 0;
+  const bBureau = /district staff reporter|bureau/i.test(b.role) ? 1 : 0;
+  return bBureau - aBureau;
+ });
+ const chosen = matches[0];
+ const option = [...reporterSelect.options].find(o => o.dataset.name === chosen.name && o.dataset.location === chosen.location && o.dataset.phone === chosen.phone);
+ if (!option) return false;
+ reporterSelect.value = option.value;
+ updateReporterFields();
+ document.getElementById("reporterListNote").textContent =
+  "Auto-assigned " + chosen.name + " for " + selectedMandal + ". You can change the reporter if needed.";
+ return true;
+}
+function fillReporterOptions(keepSelection=false) {
+ const prior = keepSelection ? reporterSelect.value : "";
+ reporterSelect.innerHTML = "";
+ const placeholder = document.createElement("option");
+ placeholder.value = ""; placeholder.textContent = regionSelect.value ? "Select reporter / agent" : "Select region first";
+ reporterSelect.appendChild(placeholder);
+ const matching = APPROVED_REPORTERS.filter(r => r.region === regionSelect.value);
+ for (const reporter of matching) {
+  const option = document.createElement("option");
+  option.value = reporter.name + "|" + reporter.location + "|" + reporter.phone;
+  option.textContent = reporter.name + " — " + reporter.location + " (" + reporter.role + ")";
+  option.dataset.name = reporter.name; option.dataset.location = reporter.location;
+  option.dataset.phone = reporter.phone; option.dataset.region = reporter.region;
+  reporterSelect.appendChild(option);
+ }
+ const na = document.createElement("option"); na.value="__not_applicable__"; na.textContent="Not applicable"; reporterSelect.appendChild(na);
+ const other = document.createElement("option"); other.value="__other__"; other.textContent="Other / not listed"; reporterSelect.appendChild(other);
+ if (prior && [...reporterSelect.options].some(o=>o.value===prior)) reporterSelect.value=prior;
+ else if (matching.length === 1) reporterSelect.selectedIndex=1;
+ document.getElementById("reporterListNote").textContent = matching.length
+  ? matching.length + " reporter(s) listed for this region. Select the correct one; you can change it before submission."
+  : "Choose a region with listed contacts, or select Other / not listed.";
+ updateReporterFields();
+}
+function updateReporterFields() {
+ const selected = reporterSelect.selectedOptions[0];
+ const isOther = reporterSelect.value === "__other__";
+ reporterOtherWrap.classList.toggle("hidden", !isOther);
+ reporterOtherInput.required = isOther;
+ if (selected && selected.dataset.name) {
+  // Region selection filters the list; selecting any reporter fills the contact number.
+  referralPhoneInput.value = selected.dataset.phone || "";
+  referralPhoneInput.dataset.directoryPhone = selected.dataset.phone || "";
+  if (!reporterIdInput.dataset.userEdited) reporterIdInput.value = "";
+ } else {
+  if (referralPhoneInput.dataset.directoryPhone && referralPhoneInput.value === referralPhoneInput.dataset.directoryPhone) referralPhoneInput.value = "";
+  referralPhoneInput.dataset.directoryPhone = "";
+  if (reporterSelect.value === "__not_applicable__") reporterIdInput.value = "";
+ }
+}
+regionSelect.addEventListener("change", () => { fillReporterMandalOptions(); fillReporterOptions(false); });
+reporterMandalSelect.addEventListener("change", () => {
+ if (reporterMandalSelect.value === "__other__") {
+  document.getElementById("reporterListNote").textContent = "No automatic assignment for Other / not listed. Please select a reporter manually.";
+  return;
+ }
+ if (!autoAssignReporterForMandal() && !reporterMandalSelect.value) {
+  document.getElementById("reporterListNote").textContent = "Select a mandal to auto-assign a matching reporter, or choose one manually.";
+ }
+});
+reporterSelect.addEventListener("change", updateReporterFields);
+fillReporterMandalOptions();
+reporterIdInput.addEventListener("input",()=>{reporterIdInput.dataset.userEdited="1";});
+function values(){return {
+ fullName:form.fullName.value, phone:form.phone.value, alternatePhone:form.alternatePhone.value,
+ houseNumber:form.houseNumber.value, street:form.street.value, area:form.area.value,
+ mandal:form.mandal.value, district:form.district.value, state:form.state.value,
+ pinCode:form.pinCode.value, language:form.language.value, deliveryTime:form.deliveryTime.value,
+ referralSource:form.referralSource.value, referredBy:form.referredBy.value,
+ reporterRegion:regionSelect.value, reporterMandal:reporterMandalSelect.value === "__other__" ? "Other / not listed" : reporterMandalSelect.value,
+ reporterName:reporterSelect.value === "__other__" ? reporterOtherInput.value : (reporterSelect.value === "__not_applicable__" ? "" : (reporterSelect.selectedOptions[0]?.dataset.name || "")),
+ reporterLocation:reporterSelect.selectedOptions[0]?.dataset.location || "",
+ reporterId:reporterIdInput.value,
+ referralPhone:form.referralPhone.value, consent:document.getElementById("consent").checked
+};}
+async function jsonPost(url, body){const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed.");return d;}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();btn.disabled=true;btn.textContent="Saving registration…";
+ try{
+  const reg=await jsonPost("/api/register",values());
+  if(!reg.paymentReady){show("Registration saved. Payment is not available yet because Razorpay has not been configured. No payment was taken. Keep your registration ID: "+reg.registrationId,"ok");btn.textContent="Registration saved · payment setup pending";return;}
+  btn.textContent="Creating secure payment…";
+  const order=await jsonPost("/api/payment/create-order",{registrationId:reg.registrationId});
+  if(!window.Razorpay)throw new Error("Secure checkout did not load. Your registration was saved; please retry later.");
+  const checkout=new Razorpay({
+   key:order.keyId,amount:order.amount,currency:order.currency,name:"Nava Disha",
+   description:order.description,order_id:order.orderId,
+   prefill:{name:form.fullName.value,contact:form.phone.value},
+   notes:{registration_id:reg.registrationId},
+   theme:{color:"#102447"},
+   handler:async response=>{
+    btn.textContent="Verifying payment…";
+    try{
+     const verified=await jsonPost("/api/payment/verify",{registrationId:reg.registrationId,...response});
+     show("Payment verified successfully. Registration ID: "+verified.registrationId+". Your subscription is awaiting administrator approval.","ok");
+     form.reset();btn.textContent="Payment verified · awaiting approval";
+    }catch(err){show("Payment was returned by checkout but could not yet be verified: "+err.message+". Do not pay again immediately. Contact Nava Disha with registration ID "+reg.registrationId+".","err");btn.textContent="Payment verification needs attention";}
+   },
+   modal:{ondismiss:()=>{show("Registration saved as pending. Payment was not confirmed. You can retry payment later; registration ID: "+reg.registrationId,"err");btn.disabled=false;btn.textContent="Retry / continue payment · ₹10000";}}
+  });
+  checkout.on("payment.failed",response=>{show("Payment failed or was not completed. Your registration remains saved. Please retry later. Reference: "+reg.registrationId,"err");btn.disabled=false;btn.textContent="Retry payment · ₹10000";});
+  checkout.open();
+ }catch(err){show(err.message,"err");btn.disabled=false;btn.textContent="Register and continue to payment · ₹10000";}
+});
+fetch("/api/config").then(r=>r.json()).then(c=>{
+ document.querySelectorAll(".price strong").forEach(el=>{el.textContent="₹"+Number(c.annualAmount).toLocaleString("en-IN");});
+ if(!c.razorpayConfigured)btn.textContent="Register · payment setup pending (₹"+c.annualAmount+")";
+}).catch(()=>{});
+</script>
+</body></html>
